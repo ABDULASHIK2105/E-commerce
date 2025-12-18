@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashion-Mart.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fafafa;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      background-color: #111;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #fafafa;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff5c8d;
+    }
+
+    #menu {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* MOBILE MENU BAR */
+    .menubar {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background-color: #111;
+      transition: 0.4s;
+      padding: 20px;
+      z-index: 1001;
+    }
+
+    .menubar.active {
+      left: 0;
+    }
+
+    .menubar .xmark {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    .menubar .options p {
+      margin: 15px 0;
+    }
+
+    .menubar a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .menubar a:hover {
+      color: #ff5c8d;
+    }
+
+    /* FASHION COLLECTION SECTION */
+    h1 {
+      text-align: center;
+      margin: 40px 0 10px;
+      font-size: 2rem;
+      color: #111;
+    }
+
+    #searchBar {
+      display: block;
+      width: 90%;
+      max-width: 400px;
+      margin: 15px auto 30px;
+      padding: 12px 15px;
+      border-radius: 25px;
+      border: 2px solid #ccc;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    #searchBar:focus {
+      border-color: #ff5c8d;
+      box-shadow: 0 0 5px rgba(255, 92, 141, 0.5);
+    }
+
+    #imageContainer {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto 50px;
+    }
+
+    .image-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .image-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .image-card p {
+      padding: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: #111;
+      color: #fff;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: auto;
+    }
+
+    .footer h2 {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .footer p {
+      font-size: 14px;
+      color: #bbb;
+      margin: 5px 0;
+    }
+
+    .footer-icon-container {
+      margin: 15px 0;
+    }
+
+    .footer-icon-container i {
+      margin: 0 10px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .footer-icon-container i:hover {
+      color: #ff5c8d;
+    }
+
+    /* RESPONSIVE NAV */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      #menu {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1 class="title">Fashion-Mart</h1>
+    <ul>
+      <li><a href="idex.html">Home</a></li>
+      <li><a href="http://127.0.0.1:5501/collection2.html">Collection</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button id="menu" onclick="showHome()">☰</button>
+  </nav>
+
+  <!-- Sidebar Menu -->
+  <div class="menubar" id="menubar">
+    <p class="xmark"><button id="close" onclick="closeHome()">✖</button></p>
+    <div class="options">
+      <p><a href="idex.html">Home</a></p>
+      <p><a href="http://127.0.0.1:5501/collection2.html">Collection</a></p>
+      <p><a href="contact.html">Contact</a></p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <h1>👕 Fashion Collection</h1>
+  <input type="text" id="searchBar" placeholder="Search for shirts, pants, dresses..." />
+  <div id="imageContainer"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <h2>Fashion-Mart</h2>
+    <p>Your one-stop fashion store for every occasion.</p>
+    <div class="footer-icon-container">
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-twitter"></i>
+      <i class="fa-brands fa-facebook"></i>
+    </div>
+    <p>© 2025 Fashion-Mart.com | All Rights Reserved</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Fashion-Mart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f7f8fa;
+      color: #333;
+    }
+
+    nav {
+      background:#111;
+      color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    nav h1 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #f2b705;
+    }
+
+    .contact-section {
+      max-width: 1100px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      padding: 50px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .contact-info h2 {
+      color: #222;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      margin-bottom: 15px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      display: flex;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .info-box i {
+      font-size: 20px;
+      color: #f2b705;
+      margin-right: 12px;
+    }
+
+    form {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #f2b705;
+      outline: none;
+    }
+
+    button {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #f2b705;
+      color: #111;
+    }
+
+    .footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+
+      .contact-section {
+        flex-direction: column;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>Fashion-Mart</h1>
+    <ul>
+      <li><a href="http://127.0.0.1:5501/idex.html">Home</a></li>
+      <li><a href="http://127.0.0.1:5501/collection2.html">Collection</a></li>
+      <li><a href="http://127.0.0.1:5501/contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contact Section -->
+  <div class="contact-section">
+    <div class="contact-info">
+      <h2>Contact Us</h2>
+      <p>Have a question or feedback? We’d love to hear from you!
+        Fill out the form or reach us through our contact details below.</p>
+
+      <div class="info-box"><i class="fa-solid fa-location-dot"></i><span>Coimbatore, Tamil Nadu, India</span></div>
+      <div class="info-box"><i class="fa-solid fa-phone"></i><span>+91 98765 43210</span></div>
+      <div class="info-box"><i class="fa-solid fa-envelope"></i><span>support@Fashion-Mart.com</span></div>
+
+      <div class="social-icons" style="margin-top:15px;">
+        <a href="#"><i class="fa-brands fa-instagram" style="color:#f2b705; font-size:22px; margin-right:10px;"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook" style="color:#f2b705; font-size:22px; margin-right:10px;"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter" style="color:#f2b705; font-size:22px;"></i></a>
+      </div>
+    </div>
+
+    <div class="container">
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>© 2025 Fashion-Mart.com | Designed with ❤️ in India</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
