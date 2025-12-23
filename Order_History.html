@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Order History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h1 class="title">Fashion-Mart</h1>
+        <ul>
+            <li><a href="idex.html">Home</a></li>
+            <li><a href="cart.html">Cart</a></li>
+        </ul>
+    </nav>
+
+    <h2 style="text-align:center; margin:20px;">📦 Order History</h2>
+
+    <!-- Clear Order History Button -->
+    <button id="clearHistoryBtn" class="clear-history-btn">
+        Clear Order History
+    </button>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Action</h3>
+            <p>Do you want to clear order history?</p>
+
+            <div class="modal-buttons">
+                <button id="yesBtn" class="btn yes">Yes</button>
+                <button id="noBtn" class="btn no">No</button>
+            </div>
+        </div>
+    </div>
+    <div id="orders" class="orders-container">
+        <!-- Orders will be dynamically inserted here -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

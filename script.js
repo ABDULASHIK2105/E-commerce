@@ -161,17 +161,104 @@ function goCheckout() {
   window.location.href = "checkout.html";
 }
 
+// ---------------- PLACE ORDER ----------------
 function placeOrder() {
-  alert("🎉 Order Placed Successfully!");
-  cart = [];
+  if (cart.length === 0) {
+    alert("Cart is empty!");
+    return;
+  }
+
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+  const order = {
+    id: Date.now(),
+    date: new Date().toLocaleString(),
+    items: cart,
+    total: cart.reduce((sum, item) => sum + item.price * item.qty, 0)
+  };
+
+  orders.push(order);
+
+  localStorage.setItem("orders", JSON.stringify(orders));
   localStorage.removeItem("cart");
-  updateCartCount();
-  window.location.href = "idex.html";
+
+  alert("🎉 Order placed successfully!");
+  window.location.href = "Order_History.html";
 }
+
 // ---------------- SMOOTH SCROLL FOR SHOP NOW BUTTON ----------------
-document.querySelector('.shop-now-btn').addEventListener('click', function(e) {
-  e.preventDefault();
-  document.querySelector('#new-arrivals').scrollIntoView({ behavior: 'smooth' });
+const shopNowBtn = document.querySelector('.shop-now-btn');
+const newArrivalsSection = document.querySelector('#new-arrivals');
+
+if (shopNowBtn && newArrivalsSection) {
+  shopNowBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    newArrivalsSection.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+// ---------------- ORDER HISTORY PAGE ----------------
+const ordersDiv = document.getElementById("orders");
+
+if (ordersDiv) {
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+  if (orders.length === 0) {
+    ordersDiv.innerHTML = "<p>No orders yet.</p>";
+  } else {
+    orders.reverse().forEach(order => {
+      let html = `
+        <div class="order-box">
+          <h3>Order ID: ${order.id}</h3>
+          <p>Date: ${order.date}</p>
+          <p><strong>Total: ₹${order.total}</strong></p>
+      `;
+
+      order.items.forEach(item => {
+        html += `
+          <div class="order-item">
+            <img src="${item.image}" class="cart-img">
+            <span>${item.name} (x${item.qty}) - ₹${item.price}</span>
+          </div>
+        `;
+      });
+
+      html += "</div><hr>";
+      ordersDiv.innerHTML += html;
+    });
+  }
+}
+
+// ---------------- NAVIGATION TO ORDER HISTORY ----------------
+const orderBtn = document.querySelector(".order-history-btn");
+
+if (orderBtn) {
+  orderBtn.addEventListener("click", () => {
+    window.location.href = "Order_History.html";
+  });
+}
+
+// ---------------- CLEAR ORDER HISTORY WITH CONFIRMATION POPUP ----------------
+const clearBtn = document.getElementById("clearHistoryBtn");
+const modal = document.getElementById("confirmModal");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+// Open popup
+clearBtn.addEventListener("click", () => {
+  modal.style.display = "flex";
+});
+
+// YES clicked
+yesBtn.addEventListener("click", () => {
+  localStorage.removeItem("orders");
+  modal.style.display = "none";
+  location.reload();
+});
+
+// NO clicked
+noBtn.addEventListener("click", () => {
+  modal.style.display = "none";
 });
 
 // ---------------- END OF SCRIPT.JS ----------------
